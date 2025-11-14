@@ -22,10 +22,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useState } from "react";
-import { DataTablePagination } from "./data-table-pagination";
-import { DataTableSearch } from "./data-table-search";
-import { DataTableViewOptions } from "./data-table-view-options";
-import DataTableSelectedRowActions from "./data-table-selected-row-actions";
+import { DataTableActions } from "./data-table-actions";
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
@@ -64,12 +61,8 @@ export function DataTable<TData, TValue>({
 
   return (
     <div>
-      <div className="flex items-center py-4">
-        <DataTableSearch searchBy={searchBy} table={table} />
-        <DataTableViewOptions table={table} />
-      </div>
-
-      <div className="overflow-hidden ">
+      <DataTableActions searchBy={searchBy} table={table} />
+      <div className="overflow-hidden border-dashed border rounded-xs">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -119,11 +112,7 @@ export function DataTable<TData, TValue>({
           </TableBody>
         </Table>
       </div>
-      <div className="my-4">
-        <DataTablePagination table={table} />
-      </div>
-
-      <DataTableSelectedRowActions table={table} />
+      <div className="flex items-center justify-end mt-10"></div>
     </div>
   );
 }

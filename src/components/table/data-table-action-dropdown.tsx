@@ -1,7 +1,5 @@
 "use client";
 
-import { Fragment, JSX, useState } from "react";
-import { MoreHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import {
@@ -12,15 +10,18 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { DialogTitle } from "@radix-ui/react-dialog";
+import { MoreHorizontal } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { JSX, useState } from "react";
 
 export type DataTableActionDropdownItem = {
-  title: string;
-  job: {
-    show: "dialog" | "sheet" | "plain";
-    component: JSX.Element;
+  access: {
+    show: "dialog" | "sheet" | "link";
+    component?: JSX.Element;
+    link?: string;
   };
   className?: string;
-  disabled?: boolean;
+  dropdownItem: React.JSX.Element;
 };
 
 type Props = {
@@ -28,22 +29,13 @@ type Props = {
 };
 
 export default function DataTableActionDropdown({ items }: Props) {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [openDialog, setOpenDialog] = useState(false);
   const [openSheet, setOpenSheet] = useState(false);
   const [activeComponent, setActiveComponent] = useState<JSX.Element | null>(
     null
   );
-
-  const handleClick = (item: DataTableActionDropdownItem) => {
-    if (item.job.show === "dialog") {
-      setActiveComponent(item.job.component);
-      setOpenDialog(true);
-    } else if (item.job.show === "sheet") {
-      setActiveComponent(item.job.component);
-      setOpenSheet(true);
-    }
-  };
 
   return (
     <div>
@@ -56,22 +48,38 @@ export default function DataTableActionDropdown({ items }: Props) {
         </DropdownMenuTrigger>
 
         <DropdownMenuContent align="end">
-          {items.map((item, index) =>
-            item.job.show === "plain" ? (
-              <Fragment key={item.title}>{item.job.component}</Fragment>
-            ) : (
-              <DropdownMenuItem
-                disabled={item.disabled}
-                key={index}
-                onClick={() => {
-                  handleClick(item);
-                }}
-                className={item.className}
-              >
-                {item.title}
-              </DropdownMenuItem>
-            )
-          )}
+          {items.map((item, i) => (
+            <DropdownMenuItem
+              key={i}
+              onClick={() => {
+                if (item.access.component) {
+                  setActiveComponent(item.access.component);
+                }
+                switch (item.access.show) {
+                  case "dialog":
+                    setOpenDialog(true);
+                    break;
+
+                  case "sheet":
+                    setOpenSheet(true);
+                    break;
+
+                  default:
+                    {
+                      setOpen(false);
+                      setTimeout(() => {
+                        if (item.access.link) {
+                          router.push(item.access.link);
+                        }
+                      }, 300);
+                    }
+                    break;
+                }
+              }}
+            >
+              {item.dropdownItem}
+            </DropdownMenuItem>
+          ))}
         </DropdownMenuContent>
       </DropdownMenu>
 
@@ -84,7 +92,7 @@ export default function DataTableActionDropdown({ items }: Props) {
       {/* Sheet */}
       <Sheet open={openSheet} onOpenChange={setOpenSheet}>
         <DialogTitle></DialogTitle>
-        <SheetContent>{activeComponent}</SheetContent>
+        <SheetContent className="p-6">{activeComponent}</SheetContent>
       </Sheet>
     </div>
   );

@@ -1,5 +1,11 @@
-import React from "react";
+import Heading from "@/components/heading";
+import AddCourseForm from "../components/add-course-form";
 
 export default function AddCoursePage() {
-  return <div>add course</div>;
+  return (
+    <div className="max-w-md">
+      <Heading>Add New Course</Heading>
+      <AddCourseForm />
+    </div>
+  );
 }

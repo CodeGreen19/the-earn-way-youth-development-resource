@@ -24,41 +24,44 @@ export function AdminSidebar() {
 
   return (
     <Sidebar>
-      <h1 className="p-4 text-2xl font-bold bg-blue-900/90">Admin Panel</h1>
+      <h1 className="p-4 text-2xl font-bold text-white bg-primary">
+        Admin Panel
+      </h1>
       <SidebarHeader />
       <SidebarContent>
         <SidebarGroup>
-          {menu.map((item) => (
-            <Fragment key={item.title}>
-              <SidebarGroupLabel>{item.title}</SidebarGroupLabel>
-              <SidebarGroupContent>
-                <SidebarMenu>
-                  {item.lists.map((item) => (
-                    <SidebarMenuItem key={item.page}>
-                      <Link href={item.url}>
-                        <SidebarMenuButton
-                          className={cn(
-                            "py-5 rounded-sm ",
-                            selectedPageUrl(item.url, pathname) &&
-                              "text-primary hover:text-primary active:text-primary"
-                          )}
-                        >
-                          <item.icon />
-                          <span>{item.page}</span>
-                        </SidebarMenuButton>
-                      </Link>
-                    </SidebarMenuItem>
-                  ))}
-                </SidebarMenu>
-              </SidebarGroupContent>
-            </Fragment>
-          ))}
+          {menu.map(
+            (item) =>
+              item.show && (
+                <Fragment key={item.title}>
+                  <SidebarGroupLabel>{item.title}</SidebarGroupLabel>
+                  <SidebarGroupContent>
+                    <SidebarMenu>
+                      {item.lists.map((item) => (
+                        <SidebarMenuItem key={item.page}>
+                          <Link href={item.url}>
+                            <SidebarMenuButton
+                              className={cn(
+                                "py-4.5 rounded-sm ",
+                                selectedPageUrl(item.url, pathname) &&
+                                  "text-primary hover:text-primary active:text-primary"
+                              )}
+                            >
+                              <item.icon />
+                              <span>{item.page}</span>
+                            </SidebarMenuButton>
+                          </Link>
+                        </SidebarMenuItem>
+                      ))}
+                    </SidebarMenu>
+                  </SidebarGroupContent>
+                </Fragment>
+              )
+          )}
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
-        <AdminUser
-          user={{ avatar: "/", email: "email@gmail.com", name: "name" }}
-        />
+        <AdminUser />
       </SidebarFooter>
     </Sidebar>
   );

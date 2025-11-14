@@ -32,7 +32,7 @@ export default function Navbar() {
               <LoadingSwap isLoading={isLoggingOut}>Sign out</LoadingSwap>
             </Button>
 
-            <Link href={"/admin/posts"}>
+            <Link href={"/admin/status/overviews"}>
               <Button>Dashboard</Button>
             </Link>
           </Fragment>

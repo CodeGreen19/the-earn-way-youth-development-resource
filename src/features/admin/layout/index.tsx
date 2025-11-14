@@ -8,7 +8,7 @@ export default function AdminPanelLayout(props: LayoutProps<"/admin">) {
       <AdminSidebar />
       <main className="w-full">
         <AdminHeader />
-        <div className="max-w-7xl m-auto p-4 ">{props.children}</div>
+        <div className="max-w-7xl m-auto p-4 md:p-10 ">{props.children}</div>
       </main>
     </SidebarProvider>
   );
